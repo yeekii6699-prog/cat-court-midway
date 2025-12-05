@@ -26,5 +26,9 @@
     "dist",
     "node_modules",
     "test",
+    "cat-court",
+    "**/cat-court/**",
+    "src/lib",
+    "src/lib/**"
   ],
 }

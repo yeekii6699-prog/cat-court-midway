@@ -64,6 +64,15 @@ export class CourtRoomService extends BaseService {
     const bothSubmitted = !!(room.userAData && room.userBData);
     const resultReady = room.status === 2 && !!room.result;
 
+    const pickStory = (data: any) => {
+      if (!data) return null;
+      if (typeof data === 'string') return data;
+      if (typeof data === 'object') {
+        return data.aStory ?? data.story ?? data.content ?? null;
+      }
+      return null;
+    };
+
     return {
       roomId: room.id,
       roomCode: room.roomCode,
@@ -75,6 +84,11 @@ export class CourtRoomService extends BaseService {
       bothSubmitted,
       canJudge: bothSubmitted && room.status !== 2,
       result: resultReady ? room.result : undefined,
+      // 便于前端双方同步展示诉求
+      aStory: pickStory(room.userAData),
+      bStory: pickStory(room.userBData),
+      userAData: room.userAData,
+      userBData: room.userBData,
     };
   }
 
