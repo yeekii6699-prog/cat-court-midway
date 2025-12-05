@@ -11,7 +11,7 @@ export default {
     dataSource: {
       default: {
         type: 'mysql',
-        host: '127.0.0.1',
+        host: '49.51.188.16',
         port: 3306,
         username: 'root',
         password: 'xwt020720',
