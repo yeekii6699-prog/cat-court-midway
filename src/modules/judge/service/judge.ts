@@ -3,6 +3,9 @@ import { Provide } from '@midwayjs/core';
 import axios from 'axios';
 
 type JudgePayload = {
+  roomCode?: string;
+  userA?: any;
+  userB?: any;
   partnerA?: string;
   partnerB?: string;
   aStory?: string;
