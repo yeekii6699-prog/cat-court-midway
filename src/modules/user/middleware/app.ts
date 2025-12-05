@@ -31,6 +31,8 @@ export class UserMiddleware implements IMiddleware<Context, NextFunction> {
   @Init()
   async init() {
     this.ignoreUrls = this.coolUrlTagData.byKey(TagTypes.IGNORE_TOKEN, 'app');
+    // 额外忽略无需登录的公共接口
+    this.ignoreUrls.push('/app/judge', '/app/judge/**');
   }
 
   resolve() {

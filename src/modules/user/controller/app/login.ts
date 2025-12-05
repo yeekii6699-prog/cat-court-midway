@@ -1,5 +1,5 @@
 import {
-  CoolController,
+ CoolController,
   BaseController,
   CoolUrlTag,
   TagTypes,
@@ -13,7 +13,7 @@ import { BaseSysLoginService } from '../../../base/service/sys/login';
  * 登录
  */
 @CoolUrlTag()
-@CoolController()
+@CoolController({ prefix: '/app/user/login' })
 export class AppUserLoginController extends BaseController {
   @Inject()
   userLoginService: UserLoginService;
@@ -102,5 +102,15 @@ export class AppUserLoginController extends BaseController {
     @Body('password') password: string
   ) {
     return this.ok(await this.userLoginService.password(phone, password));
+  }
+
+  @CoolTag(TagTypes.IGNORE_TOKEN)
+  @Post('/register', { summary: '账号注册（用户名/手机号 + 密码，无验证码）' })
+  async register(
+    @Body('phone') phone: string,
+    @Body('password') password: string,
+    @Body('nickName') nickName?: string
+  ) {
+    return this.ok(await this.userLoginService.register(phone, password, nickName));
   }
 }

@@ -275,6 +275,34 @@ export class UserLoginService extends BaseService {
   }
 
   /**
+   * 注册（用户名/手机号 + 密码）
+   * @param phone
+   * @param password
+   * @param nickName
+   */
+  async register(phone: string, password: string, nickName?: string) {
+    if (!phone || !password) {
+      throw new CoolCommException('账号和密码不能为空');
+    }
+
+    const exists = await this.userInfoEntity.findOneBy({ phone });
+    if (exists) {
+      throw new CoolCommException('账号已存在');
+    }
+
+    const result = await this.userInfoEntity.save({
+      phone,
+      unionid: phone,
+      nickName: nickName || phone,
+      password: md5(password),
+      loginType: 2,
+      status: 1,
+    });
+
+    return this.token({ id: result.id });
+  }
+
+  /**
    * 获得token
    * @param info
    * @returns

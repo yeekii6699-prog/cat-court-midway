@@ -10,7 +10,7 @@ import { availablePort } from '../comm/port';
 
 export default {
   // 确保每个项目唯一，项目首次启动会自动生成
-  keys: 'cool-admin-keys-xxxxxx',
+  keys: '392046cd-51e5-44d8-9354-d991da019727',
   koa: {
     port: availablePort(8001),
   },
@@ -31,6 +31,13 @@ export default {
         dir: pUploadPath(),
       },
     },
+  },
+  // 跨域配置
+  crossDomain: {
+    allowMethods: 'GET,HEAD,PUT,POST,DELETE,PATCH,OPTIONS',
+    allowHeaders: '*',
+    credentials: true,
+    origin: '*',
   },
   // 文件上传
   upload: {
